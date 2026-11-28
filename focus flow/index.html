@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202622">
+  <meta name="description" content="A quiet little place to do one thing at a time.">
+  <title>FocusFlow - Find your own pace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script>
+    try {
+      const savedFocusFlow = JSON.parse(localStorage.getItem('focusflow.v1') || 'null');
+      if (!savedFocusFlow || savedFocusFlow.theme !== 'light') document.documentElement.classList.add('dark');
+    } catch {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="FocusFlow home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>focusflow</span>
+      </a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 15.2A8 8 0 0 1 8.8 4.5a8.3 8.3 0 1 0 10.7 10.7Z"/></svg>
+      </button>
+    </header>
+
+    <main class="workspace">
+      <section class="focus-room" aria-labelledby="greeting">
+        <div class="room-heading">
+          <div>
+            <p class="eyebrow" id="todayDate"></p>
+            <h1 id="greeting">Focus</h1>
+          </div>
+          <button class="settings-button" id="settingsOpen" type="button" aria-label="Open timer settings" title="Timer settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Z"/><path d="m19.4 13.5 1.1.9-1.2 2.1-1.4-.5a7.4 7.4 0 0 1-1.4.8l-.3 1.5h-2.4l-.3-1.5a7.4 7.4 0 0 1-1.5-.8l-1.3.5-1.2-2.1 1.1-.9a7 7 0 0 1 0-1.7l-1.1-.9 1.2-2.1 1.3.5c.5-.4 1-.7 1.5-.8l.3-1.5h2.4l.3 1.5c.5.1 1 .4 1.4.8l1.4-.5 1.2 2.1-1.1.9a7 7 0 0 1 0 1.7Z" transform="translate(-1 -1) scale(.95)"/></svg>
+          </button>
+        </div>
+
+        <div class="mode-tabs" role="tablist" aria-label="Timer mode">
+          <button class="mode-tab active" type="button" role="tab" aria-selected="true" data-mode="focus"><span class="mode-dot"></span>Focus</button>
+          <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="short"><span class="mode-dot"></span>Short break</button>
+          <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="long"><span class="mode-dot"></span>Long break</button>
+        </div>
+
+        <label class="task-field" for="taskInput"><span>TASK</span><input id="taskInput" type="text" maxlength="60" placeholder="What are you working on?" autocomplete="off"></label>
+
+        <div class="timer-wrap" id="timerWrap">
+          <svg class="timer-ring" viewBox="0 0 320 320" aria-hidden="true">
+            <circle class="ring-track" cx="160" cy="160" r="148" />
+            <circle class="ring-progress" id="ringProgress" cx="160" cy="160" r="148" />
+          </svg>
+          <div class="timer-face">
+          <span class="timer-caption" id="timerCaption">FOCUS</span>
+            <span class="timer-display" id="timerDisplay" role="timer" aria-live="off">25:00</span>
+          </div>
+        </div>
+
+        <div class="timer-actions">
+          <button class="start-button" id="startPause" type="button"><span class="play-symbol" aria-hidden="true"></span><span id="startPauseLabel">Begin focus</span></button>
+          <button class="reset-button" id="resetTimer" type="button" aria-label="Reset timer" title="Reset timer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.1-5.6L3.5 8.5"/><path d="M3.5 3.8v4.8h4.8"/></svg>
+          </button>
+        </div>
+
+        <section class="listening-room" aria-label="Focus music">
+          <div class="record-art" aria-hidden="true"><span class="record-groove"></span><span class="record-center"></span></div>
+          <div class="track-copy">
+            <label class="track-select-label" for="musicTrack">Focus music</label>
+            <select id="musicTrack" aria-label="Choose focus music"><option value="slow-bloom">Slow Bloom</option><option value="quiet-tide">Quiet Tide</option></select>
+          </div>
+          <div class="sound-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <button class="music-button" id="musicButton" type="button" aria-label="Play soft focus music" title="Play soft focus music">
+            <svg class="music-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.8v10.4L15 10 7 4.8Z"/></svg>
+            <svg class="music-pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 5h2.7v10H6zM11.3 5H14v10h-2.7z"/></svg>
+          </button>
+          <label class="volume-control" for="musicVolume"><span class="sr-only">Music volume</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8v4h3l4 3V5L6 8H3Zm10-.5a4 4 0 0 1 0 5m2-7a7 7 0 0 1 0 9"/></svg>
+            <input id="musicVolume" type="range" min="0" max="100" value="36" aria-label="Music volume">
+          </label>
+        </section>
+      </section>
+
+      <aside class="day-column" aria-label="Today's focus">
+        <section class="day-summary">
+          <p class="eyebrow">TODAY</p>
+          <h2>Focus summary</h2>
+          <div class="stat-grid">
+            <div class="stat-item"><span class="stat-value" id="sessionCount">0</span><span class="stat-label">finished sessions</span></div>
+            <div class="stat-rule" aria-hidden="true"></div>
+            <div class="stat-item"><span class="stat-value"><span id="focusHours">0</span><small>h</small> <span id="focusMinutes">0</span><small>m</small></span><span class="stat-label">time well spent</span></div>
+          </div>
+          <section class="pocket-note" aria-labelledby="noteTitle">
+            <div class="note-heading"><label id="noteTitle" for="personalNote">Little note</label><svg class="note-heart" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16.4 3.8 10.7A3.5 3.5 0 0 1 8.7 5.8L10 7l1.3-1.2a3.5 3.5 0 0 1 4.9 4.9L10 16.4Z"/></svg><span id="noteSaved" aria-live="polite"></span></div>
+            <textarea id="personalNote" rows="2" maxlength="180" placeholder="a little thought for later…"></textarea>
+          </section>
+        </section>
+
+        <section class="history-section">
+          <div class="history-heading">
+            <div><p class="eyebrow">HISTORY</p><h2>Sessions</h2></div>
+            <span class="history-count" id="historyCount">0</span>
+          </div>
+          <div class="history-list" id="historyList" aria-live="polite"></div>
+          <div class="empty-history" id="emptyHistory"><p>No sessions today.</p></div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <dialog class="settings-dialog" id="settingsDialog" aria-labelledby="settingsTitle">
+    <form method="dialog" id="settingsForm">
+      <div class="dialog-heading"><div><p class="eyebrow">YOUR OWN RHYTHM</p><h2 id="settingsTitle">Timer settings</h2></div><button class="dialog-close" id="settingsClose" aria-label="Close settings" type="button">&times;</button></div>
+      <p class="dialog-copy">Set each session length and chime.</p>
+      <label class="duration-field"><span>Focus session</span><span class="input-with-unit"><input name="focus" id="focusDuration" type="number" min="1" max="120" required><small>minutes</small></span></label>
+      <label class="duration-field"><span>Short break</span><span class="input-with-unit"><input name="short" id="shortDuration" type="number" min="1" max="60" required><small>minutes</small></span></label>
+      <label class="duration-field"><span>Long break</span><span class="input-with-unit"><input name="long" id="longDuration" type="number" min="1" max="90" required><small>minutes</small></span></label>
+      <div class="sound-setting"><span><strong>Session chime</strong><small>A soft note when time is up</small></span><label class="switch"><input id="soundToggle" type="checkbox"><span class="switch-track"></span><span class="sr-only">Enable session chime</span></label></div>
+      <div class="dialog-actions"><button class="cancel-button" id="settingsCancel" type="button">Cancel</button><button class="save-button" type="submit" value="save">Save settings</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
